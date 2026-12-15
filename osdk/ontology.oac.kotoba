@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7512
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.bakerycoordinationpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7512")
+  (:iri-base "https://itonami.cloud/ns/bakery-coordination-practice#")
+
+  (class :bakery-coordination-practice/BakeryCrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-coordination-practice/DomainGovernedArtifact])
+    (:primary-key :bakery-coordination-practice/crewMemberId)
+    (:required [:bakery-coordination-practice/crewMemberId :bakery-coordination-practice/givenName :bakery-coordination-practice/familyName :bakery-coordination-practice/iscoRoleCode :bakery-coordination-practice/certificationLevel :bakery-coordination-practice/activeStatus :bakery-coordination-practice/hiredAt])
+    (:invariant "Every actor cycle must pass through :govern before :decide; no commit may occur without governor approval.")
+    (:meaning "State-graph orchestrator implementing the itonami actor pattern (:intake -> :advise -> :govern -> :decide -> :commit with :request-approval"))
+
+  (class :bakery-coordination-practice/ProductionShift
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-coordination-practice/DomainGovernedArtifact])
+    (:primary-key :bakery-coordination-practice/shiftId)
+    (:required [:bakery-coordination-practice/shiftId :bakery-coordination-practice/shiftLabel :bakery-coordination-practice/startTimestamp :bakery-coordination-practice/endTimestamp :bakery-coordination-practice/plannedOutputUnits :bakery-coordination-practice/governorApproved :bakery-coordination-practice/actualOutputUnits :bakery-coordination-practice/crewMemberId])
+    (:invariant "Hard constraints are non-negotiable; soft constraints may be overridden only by an explicit human approver recorded in the audit ledger.")
+    (:meaning "Independent governance gate enforcing hard and soft constraints, maintaining the audit ledger, and handling human-in-the-loop interrupts."))
+
+  (class :bakery-coordination-practice/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-coordination-practice/DomainGovernedArtifact])
+    (:primary-key :bakery-coordination-practice/supplyOrderId)
+    (:required [:bakery-coordination-practice/supplyOrderId :bakery-coordination-practice/materialName :bakery-coordination-practice/quantityKg :bakery-coordination-practice/unitCostYen :bakery-coordination-practice/orderedAt :bakery-coordination-practice/deliveredAt :bakery-coordination-practice/foodSafetyCompliant :bakery-coordination-practice/shiftId])
+    (:invariant "Advisor recommendations with scores above the escalation threshold must be routed to the governor, never auto-committed.")
+    (:meaning "Advisory layer that evaluates crew-task fit, supply-demand balance, and produces scored recommendations before governor review."))
+
+  (class :bakery-coordination-practice/BakeryCoordGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-coordination-practice/DomainGovernedArtifact])
+    (:primary-key :bakery-coordination-practice/governorId)
+    (:required [:bakery-coordination-practice/governorId :bakery-coordination-practice/governorState :bakery-coordination-practice/hardConstraintCount :bakery-coordination-practice/softConstraintCount :bakery-coordination-practice/lastDecisionAt :bakery-coordination-practice/auditLedgerVersion :bakery-coordination-practice/shiftId])
+    (:invariant "Ledger entries are immutable once written; no entry may be modified or deleted after recording.")
+    (:meaning "Append-only, immutable record of all governance decisions, approvals, escalations, and holds for traceability."))
+
+  (class :bakery-coordination-practice/CoordinationAdvisor
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-coordination-practice/DomainGovernedArtifact])
+    (:primary-key :bakery-coordination-practice/advisorId)
+    (:required [:bakery-coordination-practice/advisorId :bakery-coordination-practice/advisorMode :bakery-coordination-practice/recommendationScore :bakery-coordination-practice/lastAdviceAt :bakery-coordination-practice/escalationThreshold :bakery-coordination-practice/shiftId])
+    (:invariant "No supply order may be marked food-safety-compliant without a verified delivery timestamp and compliance check.")
+    (:meaning "Tracks raw material orders from placement through delivery confirmation, enforcing food-safety compliance gates."))
+
+  (class :bakery-coordination-practice/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:bakery-coordination-practice/DomainGovernedArtifact])
+    (:primary-key :bakery-coordination-practice/ledgerEntryId)
+    (:required [:bakery-coordination-practice/ledgerEntryId :bakery-coordination-practice/eventType :bakery-coordination-practice/actorNodeId :bakery-coordination-practice/recordedAt :bakery-coordination-practice/humanApproverId :bakery-coordination-practice/immutable :bakery-coordination-practice/governorId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record in the audit ledger capturing a governor decision, actor action, or human-in-the-loop approval event."))
+
+  (relation :bakery-coordination-practice/assignedToShift
+    (:from :bakery-coordination-practice/BakeryCrewMember)
+    (:to :bakery-coordination-practice/ProductionShift)
+    (:foreign-key :bakery-coordination-practice/crewMemberId))
+
+  (relation :bakery-coordination-practice/fulfillsSupplyOrder
+    (:from :bakery-coordination-practice/ProductionShift)
+    (:to :bakery-coordination-practice/SupplyOrder)
+    (:foreign-key :bakery-coordination-practice/shiftId))
+
+  (relation :bakery-coordination-practice/governedBy
+    (:from :bakery-coordination-practice/ProductionShift)
+    (:to :bakery-coordination-practice/BakeryCoordGovernor)
+    (:foreign-key :bakery-coordination-practice/shiftId))
+
+  (relation :bakery-coordination-practice/advisedBy
+    (:from :bakery-coordination-practice/ProductionShift)
+    (:to :bakery-coordination-practice/CoordinationAdvisor)
+    (:foreign-key :bakery-coordination-practice/shiftId))
+
+  (relation :bakery-coordination-practice/loggedInLedger
+    (:from :bakery-coordination-practice/BakeryCoordGovernor)
+    (:to :bakery-coordination-practice/AuditLedgerEntry)
+    (:foreign-key :bakery-coordination-practice/governorId))
+
+  (action :bakery-coordination-practice/assign-crew-to-shift
+    (:target :bakery-coordination-practice/BakeryCrewMember)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a bakery crew member to a production shift, validating certification level and active status before linking."))
+
+  (action :bakery-coordination-practice/approve-shift-governance
+    (:target :bakery-coordination-practice/ProductionShift)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a production shift for governor approval, transitioning the shift from draft to governor-approved state."))
+
+  (action :bakery-coordination-practice/escalate-to-governor
+    (:target :bakery-coordination-practice/BakeryCoordGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a governor escalation when the advisor recommendation score exceeds the escalation threshold or a hard constraint is violated."))
+
+  (action :bakery-coordination-practice/record-supply-delivery
+    (:target :bakery-coordination-practice/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the delivery timestamp and food-safety compliance status for a supply order."))
+
+  (action :bakery-coordination-practice/append-audit-entry
+    (:target :bakery-coordination-practice/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the audit ledger, capturing the event type, actor node, and optional human approver."))
+
+)
