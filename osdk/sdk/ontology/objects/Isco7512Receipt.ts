@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BakeryCoordGovernor } from './BakeryCoordGovernor.js';
+import type { Isco7512SchemeEntry } from './Isco7512SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AuditLedgerEntry {
+export namespace Isco7512Receipt {
   export type PropertyKeys =
-    | 'actorNodeId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'eventType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'humanApproverId'
-    | 'immutable'
-    | 'ledgerEntryId'
-    | 'recordedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governor: $SingleLinkAccessor<BakeryCoordGovernor>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7512SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActorNodeId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorNodeId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace AuditLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EventType'
-     */
-    readonly eventType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,33 +70,39 @@ export namespace AuditLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HumanApproverId'
+     *   display name: 'ReceiptId'
      */
-    readonly humanApproverId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Immutable'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly immutable: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'RootCid'
      */
-    readonly ledgerEntryId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace AuditLedgerEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AuditLedgerEntry, AuditLedgerEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7512Receipt, Isco7512Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
-  > = $Osdk.Instance<AuditLedgerEntry, OPTIONS, K>;
+    K extends keyof Isco7512Receipt.Props = keyof Isco7512Receipt.Props,
+  > = $Osdk.Instance<Isco7512Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AuditLedgerEntry.Props = keyof AuditLedgerEntry.Props,
+    K extends keyof Isco7512Receipt.Props = keyof Isco7512Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AuditLedgerEntry extends $ObjectTypeDefinition {
+export interface Isco7512Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AuditLedgerEntry';
-  primaryKeyApiName: 'ledgerEntryId';
+  apiName: 'Isco7512Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AuditLedgerEntry.ObjectSet;
-    props: AuditLedgerEntry.Props;
-    linksType: AuditLedgerEntry.Links;
-    strictProps: AuditLedgerEntry.StrictProps;
-    requiredProps: 'ledgerEntryId';
-    apiName: 'AuditLedgerEntry';
-    description: 'An immutable record in the audit ledger capturing a governor decision, actor action, or human-in-the-loop approval event.';
-    displayName: 'Audit Ledger Entry';
+    objectSet: Isco7512Receipt.ObjectSet;
+    props: Isco7512Receipt.Props;
+    linksType: Isco7512Receipt.Links;
+    strictProps: Isco7512Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7512Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7512.';
+    displayName: 'ISCO-7512 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governor: $ObjectMetadata.Link<BakeryCoordGovernor, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco7512SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ledgerEntryId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorNodeId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorNodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventType'
-       */
-      eventType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,33 +205,39 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'OntologyVerificationState'
        */
-      governorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HumanApproverId'
+       *   display name: 'ReceiptId'
        */
-      humanApproverId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Immutable'
+       *   display name: 'RepositoryAnchorId'
        */
-      immutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'RootCid'
        */
-      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'SchemeEntryId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface AuditLedgerEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AuditLedgerEntry';
+    rid: 'ri.Isco7512Receipt';
     status: 'ACTIVE';
-    titleProperty: 'ledgerEntryId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AuditLedgerEntry = {
+export const Isco7512Receipt = {
   type: 'object',
-  apiName: 'AuditLedgerEntry',
+  apiName: 'Isco7512Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ledgerEntryId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AuditLedgerEntry',
+    rid: 'ri.Isco7512Receipt',
   },
-} satisfies AuditLedgerEntry & { internalDoNotUseMetadata: { rid: string } } as AuditLedgerEntry;
+} satisfies Isco7512Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7512Receipt;

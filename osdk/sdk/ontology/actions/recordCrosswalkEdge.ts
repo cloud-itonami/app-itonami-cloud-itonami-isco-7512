@@ -8,20 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace assignCrewToShift {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeStatus: {
-      displayName: 'ActiveStatus';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    certificationLevel: {
-      displayName: 'CertificationLevel';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -29,8 +29,8 @@ export namespace assignCrewToShift {
       nullable: false;
       type: 'timestamp';
     };
-    crewMemberId: {
-      displayName: 'CrewMemberId';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,32 +47,38 @@ export namespace assignCrewToShift {
       nullable: false;
       type: 'string';
     };
-    familyName: {
-      displayName: 'FamilyName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    givenName: {
-      displayName: 'GivenName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hiredAt: {
-      displayName: 'HiredAt';
+    mappingRelation: {
+      displayName: 'MappingRelation';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    iscoRoleCode: {
-      displayName: 'IscoRoleCode';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace assignCrewToShift {
   };
 
   /**
-   * Assigns a bakery crew member to a production shift, validating certification level and active status before linking.
+   * Record a verified crosswalk edge from ISCO-7512.
    */
   export interface Params {
-    readonly activeStatus?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly certificationLevel?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly crewMemberId: ActionParam.PrimitiveType<'string'>;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly familyName: ActionParam.PrimitiveType<'string'>;
-
-    readonly givenName: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hiredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly iscoRoleCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace assignCrewToShift {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns a bakery crew member to a production shift, validating certification level and active status before linking.
+     * Record a verified crosswalk edge from ISCO-7512.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: assignCrewToShift.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<assignCrewToShift.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Assigns a bakery crew member to a production shift, validating certification level and active status before linking.
+ * Record a verified crosswalk edge from ISCO-7512.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [activeStatus]
- * @param {ActionParam.PrimitiveType<"integer">} [certificationLevel]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} crewMemberId
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} familyName
- * @param {ActionParam.PrimitiveType<"string">} givenName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [hiredAt]
- * @param {ActionParam.PrimitiveType<"string">} iscoRoleCode
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface assignCrewToShift extends ActionDefinition<assignCrewToShift.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'assignCrewToShift';
-    description: 'Assigns a bakery crew member to a production shift, validating certification level and active status before linking.';
-    displayName: 'Assign Crew to Shift';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-7512.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      BakeryCrewMember: {
+      Isco7512CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: assignCrewToShift.ParamsDefinition;
-    rid: 'ri.action.assign-crew-to-shift';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'assign-crew-to-shift';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: assignCrewToShift.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'assignCrewToShift';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'assign-crew-to-shift';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const assignCrewToShift: assignCrewToShift = {
-  apiName: 'assignCrewToShift',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'assign-crew-to-shift',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

@@ -8,19 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordSupplyDelivery {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    deliveredAt: {
-      displayName: 'DeliveredAt';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -35,53 +47,41 @@ export namespace recordSupplyDelivery {
       nullable: false;
       type: 'string';
     };
-    foodSafetyCompliant: {
-      displayName: 'FoodSafetyCompliant';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    materialName: {
-      displayName: 'MaterialName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    orderedAt: {
-      displayName: 'OrderedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    quantityKg: {
-      displayName: 'QuantityKg';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    shiftId: {
-      displayName: 'ShiftId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    supplyOrderId: {
-      displayName: 'SupplyOrderId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    unitCostYen: {
-      displayName: 'UnitCostYen';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,32 +98,32 @@ export namespace recordSupplyDelivery {
   };
 
   /**
-   * Records the delivery timestamp and food-safety compliance status for a supply order.
+   * Confirm ISCO-7512 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly deliveredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly foodSafetyCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly materialName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly orderedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly quantityKg: ActionParam.PrimitiveType<'double'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly shiftId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly supplyOrderId: ActionParam.PrimitiveType<'string'>;
-
-    readonly unitCostYen: ActionParam.PrimitiveType<'double'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +133,70 @@ export namespace recordSupplyDelivery {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the delivery timestamp and food-safety compliance status for a supply order.
+     * Confirm ISCO-7512 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordSupplyDelivery.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordSupplyDelivery.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Records the delivery timestamp and food-safety compliance status for a supply order.
+ * Confirm ISCO-7512 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [deliveredAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"boolean">} [foodSafetyCompliant]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} materialName
- * @param {ActionParam.PrimitiveType<"timestamp">} [orderedAt]
- * @param {ActionParam.PrimitiveType<"double">} quantityKg
- * @param {ActionParam.PrimitiveType<"string">} [shiftId]
- * @param {ActionParam.PrimitiveType<"string">} supplyOrderId
- * @param {ActionParam.PrimitiveType<"double">} unitCostYen
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordSupplyDelivery extends ActionDefinition<recordSupplyDelivery.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordSupplyDelivery';
-    description: 'Records the delivery timestamp and food-safety compliance status for a supply order.';
-    displayName: 'Record Supply Delivery';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-7512 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      SupplyOrder: {
+      Isco7512SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordSupplyDelivery.ParamsDefinition;
-    rid: 'ri.action.record-supply-delivery';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-supply-delivery';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: recordSupplyDelivery.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'recordSupplyDelivery';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'record-supply-delivery';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordSupplyDelivery: recordSupplyDelivery = {
-  apiName: 'recordSupplyDelivery',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'record-supply-delivery',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
