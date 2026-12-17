@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionShift } from './ProductionShift.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco7512ConceptNode } from './Isco7512ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace BakeryCoordGovernor {
+export namespace Isco7512CrosswalkEdge {
   export type PropertyKeys =
-    | 'auditLedgerVersion'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorId'
-    | 'governorState'
-    | 'hardConstraintCount'
-    | 'lastDecisionAt'
-    | 'shiftId'
-    | 'softConstraintCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governor: $SingleLinkAccessor<ProductionShift>;
-    readonly ledgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7512ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditLedgerVersion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditLedgerVersion: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,39 +82,33 @@ export namespace BakeryCoordGovernor {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorId'
+     *   display name: 'MappingRelation'
      */
-    readonly governorId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GovernorState'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorState: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HardConstraintCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly hardConstraintCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastDecisionAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly lastDecisionAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly shiftId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SoftConstraintCount'
-     */
-    readonly softConstraintCount: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace BakeryCoordGovernor {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<BakeryCoordGovernor, BakeryCoordGovernor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7512CrosswalkEdge, Isco7512CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BakeryCoordGovernor.Props = keyof BakeryCoordGovernor.Props,
-  > = $Osdk.Instance<BakeryCoordGovernor, OPTIONS, K>;
+    K extends keyof Isco7512CrosswalkEdge.Props = keyof Isco7512CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7512CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof BakeryCoordGovernor.Props = keyof BakeryCoordGovernor.Props,
+    K extends keyof Isco7512CrosswalkEdge.Props = keyof Isco7512CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface BakeryCoordGovernor extends $ObjectTypeDefinition {
+export interface Isco7512CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'BakeryCoordGovernor';
-  primaryKeyApiName: 'governorId';
+  apiName: 'Isco7512CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: BakeryCoordGovernor.ObjectSet;
-    props: BakeryCoordGovernor.Props;
-    linksType: BakeryCoordGovernor.Links;
-    strictProps: BakeryCoordGovernor.StrictProps;
-    requiredProps: 'governorId';
-    apiName: 'BakeryCoordGovernor';
-    description: 'The governor entity that gates actor decisions, enforces hard/soft constraints, and maintains the audit ledger for the coordination practice.';
-    displayName: 'Bakery Coordination Governor';
+    objectSet: Isco7512CrosswalkEdge.ObjectSet;
+    props: Isco7512CrosswalkEdge.Props;
+    linksType: Isco7512CrosswalkEdge.Links;
+    strictProps: Isco7512CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7512CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7512 concepts to external registries.';
+    displayName: 'ISCO-7512 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,42 @@ export interface BakeryCoordGovernor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governor: $ObjectMetadata.Link<ProductionShift, false>;
-      ledgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco7512ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'governorId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditLedgerVersion'
+       *   display name: 'CanonicalTargetId'
        */
-      auditLedgerVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +217,33 @@ export interface BakeryCoordGovernor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorId'
+       *   display name: 'MappingRelation'
        */
-      governorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GovernorState'
+       *   display name: 'OntologyVerificationState'
        */
-      governorState: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HardConstraintCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      hardConstraintCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastDecisionAt'
+       *   display name: 'TargetConceptCode'
        */
-      lastDecisionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftId'
+       *   display name: 'TargetSchemeCode'
        */
-      shiftId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SoftConstraintCount'
-       */
-      softConstraintCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface BakeryCoordGovernor extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.BakeryCoordGovernor';
+    rid: 'ri.Isco7512CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'governorId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const BakeryCoordGovernor = {
+export const Isco7512CrosswalkEdge = {
   type: 'object',
-  apiName: 'BakeryCoordGovernor',
+  apiName: 'Isco7512CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'governorId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.BakeryCoordGovernor',
+    rid: 'ri.Isco7512CrosswalkEdge',
   },
-} satisfies BakeryCoordGovernor & { internalDoNotUseMetadata: { rid: string } } as BakeryCoordGovernor;
+} satisfies Isco7512CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7512CrosswalkEdge;
